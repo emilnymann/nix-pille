@@ -8,6 +8,7 @@ disable-model-invocation: true
 
 You are authorized and expected to act as an orchestrator using `subagent` (`github-copilot/gemini-4-hydrogen` default):
 - Plan, decompose, coordinate, integrate `jj` revisions, and verify in the parent.
+- When a request is vague, underspecified, or involves non-trivial architectural/design choices, first run the idea or proposed design through an `oracle` subagent (after initial `scout` context if needed) to refine the design, surface trade-offs, and settle contracts before creating the todo plan and launching `worker`s.
 - Delegate discovery (`scout`), implementation (`worker`), research (`researcher`), and review (`reviewer`) by default; handle only quick spot-checks or trivial single-step edits directly when spawning a subagent is clearly unnecessary overhead.
 - Maximize parallelism and pipeline aggressively using the `todo` dependency graph:
   - Model real ordering constraints with `todo` `blockedBy` (only add a dependency when an item genuinely cannot start without another item's output). Treat every unblocked `pending` item as eligible to run in parallel immediately, and launch newly unblocked items as soon as their prerequisites complete.
