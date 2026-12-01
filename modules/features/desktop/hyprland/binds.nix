@@ -120,6 +120,13 @@ _: {
             # Windows & Apps
             {
               _args = [
+                "SUPER + F"
+                (lib.generators.mkLuaInline "hl.dsp.window.fullscreen()")
+                {description = "Toggle fullscreen";}
+              ];
+            }
+            {
+              _args = [
                 "SUPER + W"
                 (lib.generators.mkLuaInline "hl.dsp.window.close()")
                 {description = "Close active window";}

@@ -139,6 +139,12 @@
               modifiers = 1;
               action.closeWindow = {};
             }
+            # Hypr + F -> Toggle fullscreen
+            {
+              keyCode = 3;
+              modifiers = 1;
+              action.toggleMaximize = {};
+            }
             # Hypr + ' -> Toggle scratchpad
             {
               keyCode = 39;
