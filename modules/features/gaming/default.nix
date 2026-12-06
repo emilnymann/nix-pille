@@ -36,6 +36,8 @@
         gamemode.enable = true;
       };
 
+      hardware.xone.enable = true;
+
       hardware.xpadneo = {
         enable = true;
         settings = {
