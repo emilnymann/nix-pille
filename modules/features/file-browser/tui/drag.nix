@@ -1,5 +1,5 @@
 _: {
-  flake.homeModules.file-browser = {pkgs, ...}: {
+  flake.homeModules.file-browser-tui = {pkgs, ...}: {
     programs.yazi = {
       extraPackages = with pkgs; [
         ripdrag

@@ -22,7 +22,7 @@
         desktop
         desktop-binds
         discord
-        file-browser
+        file-browser-gui
         music-player
         neovim-ide
         nix-helper

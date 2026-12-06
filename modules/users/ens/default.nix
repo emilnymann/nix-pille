@@ -21,7 +21,7 @@
         coding-agent
         desktop
         desktop-binds
-        file-browser
+        file-browser-tui
         music-player
         neovim-ide
         nix-helper

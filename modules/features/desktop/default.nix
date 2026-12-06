@@ -22,7 +22,6 @@ _: {
     osConfig ? {},
     pkgs,
     lib,
-    config,
     ...
   }: let
     hyprlandEnabled = lib.attrByPath ["programs" "hyprland" "enable"] false osConfig;
@@ -49,26 +48,12 @@ _: {
       xdg.portal = {
         enable = true;
         xdgOpenUsePortal = true;
-        extraPortals = with pkgs; [
-          xdg-desktop-portal-termfilechooser
-        ];
         config = {
           hyprland = {
             default = [
               "hyprland"
             ];
-            "org.freedesktop.impl.portal.FileChooser" = ["termfilechooser"];
           };
-        };
-      };
-
-      xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = lib.generators.toINI {} {
-        filechooser = {
-          cmd = "yazi-wrapper.sh";
-          default_dir = "$HOME";
-          env = "TERMCMD='${config.features.terminal-emulator.bin} ${config.features.terminal-emulator.execFlag}'";
-          open_mode = "suggested";
-          save_mode = "suggested";
         };
       };
 

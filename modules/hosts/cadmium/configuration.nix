@@ -17,6 +17,7 @@
         smart-shell
         bluetooth
         desktop
+        file-browser-gui
         trashcan
         gpg-ssh
         theming
