@@ -28,6 +28,7 @@
         password-manager
         smart-shell
         terminal-emulator
+        terminal-multiplexer
         theming
         version-control
         web-browser

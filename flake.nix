@@ -62,6 +62,14 @@
       url = "file+https://addons.mozilla.org/firefox/downloads/latest/1password-x-password-manager/latest.xpi";
       flake = false;
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rex-app = {
+      url = "file+https://blob.superlogical.com/download/rex-app/stable/latest.dmg";
+      flake = false;
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -483,6 +483,35 @@
         "url": "https://addons.mozilla.org/firefox/downloads/latest/1password-x-password-manager/latest.xpi"
       }
     },
+    "rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796314905,
+        "narHash": "sha256-XsMHbwTwIsvGv53ffvOh1uXjt6u3FiDJWQxrCCQEXO0=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/stable/1.0.1.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
+      }
+    },
+    "rex-app": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-rnSNB6XWjsOQcLPcZLjeEJpc1sDlCqWEZsLq/iAGv5Q=",
+        "type": "file",
+        "url": "https://blob.superlogical.com/download/rex-app/stable/latest.dmg"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://blob.superlogical.com/download/rex-app/stable/latest.dmg"
+      }
+    },
     "root": {
       "inputs": {
         "bitwarden-firefox-addon": "bitwarden-firefox-addon",
@@ -500,6 +529,8 @@
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "onepassword-firefox-addon": "onepassword-firefox-addon",
+        "rex": "rex",
+        "rex-app": "rex-app",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "tuicr": "tuicr",

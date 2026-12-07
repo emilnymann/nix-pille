@@ -130,6 +130,7 @@
         ];
         users.ens = {
           isNormalUser = true;
+          linger = true;
           extraGroups = ["wheel"];
           shell = pkgs.fish;
           openssh.authorizedKeys.keys = [

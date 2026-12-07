@@ -104,6 +104,7 @@
       users = {
         users.ens = {
           isNormalUser = true;
+          linger = true;
           extraGroups = [
             "wheel"
             "networkmanager"
