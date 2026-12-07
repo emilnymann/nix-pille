@@ -1,7 +1,6 @@
 ---
 name: orchestrator
-description: Orchestrate multi-step tasks in parallel using pi-subagents and jj workspaces. Invoke explicitly via /skill:orchestrator when you want the current session to plan, decompose, delegate, review, and integrate work across subagents.
-disable-model-invocation: true
+description: Orchestrate multi-step tasks in parallel using pi-subagents and jj workspaces. Use when work is complex enough to be split into multiple todo items and should be planned, decomposed, delegated, reviewed, and integrated across subagents.
 ---
 
 # Orchestrator

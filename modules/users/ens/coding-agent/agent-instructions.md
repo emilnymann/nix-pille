@@ -1,5 +1,8 @@
 # Personal Agent Instructions
 
+## Orchestration
+- When work is complex enough to be split into multiple todo items, load and follow the `orchestrator` skill to plan, decompose, and delegate via subagents without waiting to be asked explicitly.
+
 ## `jj` Workflow
 - Todo items: one `jj` revision per item.
 - Revision style: lowercase `<kind>: description` (never replicate remote `Description (#PR)` style).
