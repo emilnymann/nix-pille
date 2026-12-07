@@ -3,6 +3,7 @@ _: {
     programs.nixvim = {
       opts = {
         exrc = true;
+        autoread = true;
         undolevels = 10000;
 
         wrap = false;
@@ -33,10 +34,20 @@ _: {
 
       lsp.servers.copilot.enable = true;
 
-      plugins.sidekick = {
-        enable = true;
-        settings.cli.tools.pi.cmd = ["pi" "--continue"];
-      };
+      extraFiles."lua/rex_pi.lua".source = ./rex_pi.lua;
+
+      autoCmd = [
+        {
+          event = ["FocusGained" "BufEnter" "TermClose" "TermLeave"];
+          callback.__raw = ''
+            function()
+              if vim.fn.mode() ~= "c" then
+                vim.cmd("checktime")
+              end
+            end
+          '';
+        }
+      ];
 
       plugins.which-key.settings.spec = [
         {
@@ -54,19 +65,10 @@ _: {
           silent = false;
         }
         {
-          __unkeyed-1 = "<C-a>";
-          __unkeyed-2.__raw = ''function() require("sidekick").nes_jump_or_apply() end'';
-          desc = "Next Edit Suggestion";
-          icon = {
-            icon = "";
-            color = "green";
-          };
-        }
-        {
           __unkeyed-1 = "<C-.>";
-          __unkeyed-2.__raw = ''function() require("sidekick.cli").focus({ name = "pi" }) end'';
-          mode = ["n" "t" "i" "x"];
-          desc = "Focus Sidekick";
+          __unkeyed-2.__raw = ''function() require("rex_pi").focus_or_open() end'';
+          mode = ["n" "i" "x"];
+          desc = "Focus Pi (Rex)";
           icon = {
             icon = "";
             color = "blue";
@@ -82,40 +84,49 @@ _: {
         }
         {
           __unkeyed-1 = "<leader>aa";
-          __unkeyed-2.__raw = ''function() require("sidekick.cli").toggle({ name = "pi", focus = true }) end'';
-          desc = "Toggle";
+          __unkeyed-2.__raw = ''function() require("rex_pi").focus_or_open() end'';
+          desc = "Focus / Open Pi";
           icon = {
             icon = "";
             color = "green";
           };
         }
         {
-          __unkeyed-1 = "<leader>ad";
-          __unkeyed-2.__raw = ''function() require("sidekick.cli").close() end'';
-          desc = "Close";
+          __unkeyed-1 = "<leader>as";
+          __unkeyed-2.__raw = ''function() require("rex_pi").select_target() end'';
+          desc = "Select Pi Pane";
           icon = {
-            icon = "󰅙";
-            color = "red";
+            icon = "󰍉";
+            color = "blue";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>af";
+          __unkeyed-2.__raw = ''function() require("rex_pi").send_file() end'';
+          mode = ["n" "x"];
+          desc = "Send File / Location";
+          icon = {
+            icon = "";
+            color = "yellow";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>al";
+          __unkeyed-2.__raw = ''function() require("rex_pi").send_line() end'';
+          desc = "Send Line";
+          icon = {
+            icon = "󰉸";
+            color = "orange";
           };
         }
         {
           __unkeyed-1 = "<leader>av";
-          __unkeyed-2.__raw = ''function() require("sidekick.cli").send({ name = "pi", msg = "{selection}" }) end'';
+          __unkeyed-2.__raw = ''function() require("rex_pi").send_selection() end'';
           mode = ["x"];
           desc = "Send Selection";
           icon = {
             icon = "󰒅";
             color = "cyan";
-          };
-        }
-        {
-          __unkeyed-1 = "<leader>af";
-          __unkeyed-2.__raw = ''function() require("sidekick.cli").send({ name = "pi", msg = "{file}" }) end'';
-          mode = ["x" "n"];
-          desc = "Send File";
-          icon = {
-            icon = "";
-            color = "yellow";
           };
         }
       ];
