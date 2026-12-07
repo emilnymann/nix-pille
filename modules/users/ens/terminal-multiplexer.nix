@@ -38,6 +38,13 @@ _: {
       rex.bind("pane/shift+s", "pane.split", { direction = "down" })
       rex.bind("pane/d", "pane.close")
       rex.bind("pane/z", "pane.zoom")
+      rex.bind("pane/=", "pane.balance")
+      rex.bind("pane/h", "pane.move.left")
+      rex.bind("pane/j", "pane.move.down")
+      rex.bind("pane/k", "pane.move.up")
+      rex.bind("pane/l", "pane.move.right")
+      rex.bind("pane/t", "pane.move_to_new_tab")
+      rex.bind("pane/shift+t", exit_then("vim_pane_move_to_tab", "Move Pane to Tab (Exit Vim Mode)", "pane.move_to_tab"))
 
       rex.mode("session", { exclusive = true })
       rex.bind("vim/s", "client.mode.enter", { name = "session", once = true })
@@ -54,6 +61,10 @@ _: {
       rex.bind("vim/ctrl+j", "pane.focus.down")
       rex.bind("vim/ctrl+k", "pane.focus.up")
       rex.bind("vim/ctrl+l", "pane.focus.right")
+      rex.bind("vim/ctrl+shift+h", "pane.move.left")
+      rex.bind("vim/ctrl+shift+j", "pane.move.down")
+      rex.bind("vim/ctrl+shift+k", "pane.move.up")
+      rex.bind("vim/ctrl+shift+l", "pane.move.right")
       rex.bind("vim/v", exit_then("vim_copy_mode", "Enter Copy Mode (Exit Vim Mode)", "pane.copy_mode.enter"))
     '';
   };
