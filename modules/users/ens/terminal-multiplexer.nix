@@ -5,13 +5,13 @@ _: {
       rex.bind("ctrl+shift+c", "pane.copy")
       rex.bind("ctrl+shift+v", "pane.paste")
 
-      -- Helper for interactive/copy-mode actions so exclusive vim mode does not intercept input
+      -- Helper for interactive/copy-mode actions so exclusive modes do not intercept input
       local function exit_then(name, title, action)
         rex.action{
           name = name,
           title = title,
           run = function()
-            rex.client.queue("client.mode.exit")
+            rex.client.queue("client.mode.exit_all")
             rex.client.queue(action)
           end,
         }
@@ -23,30 +23,37 @@ _: {
       rex.bind("ctrl+g", "client.mode.enter", { name = "vim" })
       rex.bind("vim/ctrl+g", "client.mode.exit")
 
-      -- Tabs
+      -- One-shot sub-modes so pressing t/w/s immediately expands the overlay
+      rex.mode("tab", { exclusive = true })
+      rex.bind("vim/t", "client.mode.enter", { name = "tab", once = true })
+      rex.bind("tab/ctrl+g", "client.mode.exit_all")
+      rex.bind("tab/n", "client.tab.new")
+      rex.bind("tab/d", "client.tab.close")
+      rex.bind("tab/r", exit_then("vim_tab_rename", "Rename Tab (Exit Vim Mode)", "client.tab.rename"))
+
+      rex.mode("pane", { exclusive = true })
+      rex.bind("vim/w", "client.mode.enter", { name = "pane", once = true })
+      rex.bind("pane/ctrl+g", "client.mode.exit_all")
+      rex.bind("pane/s", "pane.split", { direction = "right" })
+      rex.bind("pane/shift+s", "pane.split", { direction = "down" })
+      rex.bind("pane/d", "pane.close")
+      rex.bind("pane/z", "pane.zoom")
+
+      rex.mode("session", { exclusive = true })
+      rex.bind("vim/s", "client.mode.enter", { name = "session", once = true })
+      rex.bind("session/ctrl+g", "client.mode.exit_all")
+      rex.bind("session/n", "session.new")
+      rex.bind("session/s", exit_then("vim_session_switch", "Change Session (Exit Vim Mode)", "session.switch"))
+      rex.bind("session/d", "session.close")
+      rex.bind("session/r", exit_then("vim_session_rename", "Rename Session (Exit Vim Mode)", "session.rename"))
+
+      -- Direct navigation & copy mode in vim mode
       rex.bind("vim/shift+h", "client.tab.previous")
       rex.bind("vim/shift+l", "client.tab.next")
-      rex.bind("vim/t>n", "client.tab.new")
-      rex.bind("vim/t>d", "client.tab.close")
-      rex.bind("vim/t>r", exit_then("vim_tab_rename", "Rename Tab (Exit Vim Mode)", "client.tab.rename"))
-
-      -- Panes / splits
       rex.bind("vim/ctrl+h", "pane.focus.left")
       rex.bind("vim/ctrl+j", "pane.focus.down")
       rex.bind("vim/ctrl+k", "pane.focus.up")
       rex.bind("vim/ctrl+l", "pane.focus.right")
-      rex.bind("vim/w>s", "pane.split", { direction = "right" })
-      rex.bind("vim/w>shift+s", "pane.split", { direction = "down" })
-      rex.bind("vim/w>d", "pane.close")
-      rex.bind("vim/w>z", "pane.zoom")
-
-      -- Sessions
-      rex.bind("vim/s>n", "session.new")
-      rex.bind("vim/s>s", exit_then("vim_session_switch", "Change Session (Exit Vim Mode)", "session.switch"))
-      rex.bind("vim/s>d", "session.close")
-      rex.bind("vim/s>r", exit_then("vim_session_rename", "Rename Session (Exit Vim Mode)", "session.rename"))
-
-      -- Copy mode (vim scrollback selection)
       rex.bind("vim/v", exit_then("vim_copy_mode", "Enter Copy Mode (Exit Vim Mode)", "pane.copy_mode.enter"))
     '';
   };
