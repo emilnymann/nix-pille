@@ -54,7 +54,63 @@ _: {
       rex.bind("session/d", "session.close")
       rex.bind("session/r", exit_then("vim_session_rename", "Rename Session (Exit Vim Mode)", "session.rename"))
 
-      -- Direct navigation & copy mode in vim mode
+      -- Resolve the focused terminal pane's current working directory
+      local function current_block_cwd()
+        local proc = rex.block.call("com.superlogical.terminal", "process", {})
+        if proc ~= nil then
+          if proc.foreground ~= nil and proc.foreground.cwd ~= nil and proc.foreground.cwd ~= "" then
+            return proc.foreground.cwd
+          end
+          if proc.ancestors ~= nil then
+            for _, ancestor in ipairs(proc.ancestors) do
+              if ancestor.cwd ~= nil and ancestor.cwd ~= "" then
+                return ancestor.cwd
+              end
+            end
+          end
+        end
+        local pwd = rex.block.call("com.superlogical.terminal", "pwd", {})
+        if pwd ~= nil and pwd.pwd ~= nil then
+          local path = pwd.pwd:match("^file://[^/]*(/.*)$")
+          if path ~= nil then
+            return (path:gsub("%%(%x%x)", function(hex)
+              return string.char(tonumber(hex, 16))
+            end))
+          end
+        end
+        return nil
+      end
+
+      rex.action{
+        name = "open_jjui",
+        title = "Open jjui in Split",
+        run = function(ctx)
+          local options = { command = { "jjui" } }
+          local cwd = current_block_cwd()
+          if cwd ~= nil then
+            options.cwd = cwd
+          end
+          local _, err = rex.session.new_split{
+            anchor_id = ctx.block_id,
+            direction = "horizontal",
+            side = "after",
+            focus = true,
+            layout = rex.layout.block{
+              flavor = "com.superlogical.terminal.shell",
+              label = "jjui",
+              options = options,
+            },
+          }
+          if err ~= nil then
+            error(err, 0)
+          end
+          if ctx.client_id ~= nil then
+            rex.client.queue("client.mode.exit_all")
+          end
+        end,
+      }
+
+      -- Direct navigation, tools & copy mode in vim mode
       rex.bind("vim/shift+h", "client.tab.previous")
       rex.bind("vim/shift+l", "client.tab.next")
       rex.bind("vim/ctrl+h", "pane.focus.left")
@@ -66,6 +122,7 @@ _: {
       rex.bind("vim/ctrl+shift+k", "pane.move.up")
       rex.bind("vim/ctrl+shift+l", "pane.move.right")
       rex.bind("vim/v", exit_then("vim_copy_mode", "Enter Copy Mode (Exit Vim Mode)", "pane.copy_mode.enter"))
+      rex.bind("vim/j", "open_jjui")
     '';
   };
 }

@@ -14,6 +14,10 @@ _: {
         };
       };
 
+      jjui = {
+        enable = true;
+      };
+
       difftastic = {
         enable = true;
         jujutsu.enable = true;
