@@ -28,6 +28,32 @@ _: {
             editor.window.type = "hsplit";
           };
         };
+
+        gitsigns = {
+          enable = true;
+          settings = {
+            attach_to_untracked = true;
+            trouble = true;
+            watch_gitdir = {
+              follow_files = true;
+            };
+            signs = {
+              add.text = "▎";
+              change.text = "▎";
+              delete.text = "";
+              topdelete.text = "";
+              changedelete.text = "▎";
+              untracked.text = "┆";
+            };
+            signs_staged = {
+              add.text = "▎";
+              change.text = "▎";
+              delete.text = "";
+              topdelete.text = "";
+              changedelete.text = "▎";
+            };
+          };
+        };
       };
 
       plugins.which-key.settings.spec = [
@@ -186,6 +212,130 @@ _: {
             icon = "";
             color = "yellow";
           };
+        }
+
+        {
+          __unkeyed-1 = "<leader>vh";
+          group = "Hunk";
+          icon = {
+            icon = "";
+            color = "yellow";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>vhp";
+          __unkeyed-2.__raw = ''function() require("gitsigns").preview_hunk_inline() end'';
+          desc = "Preview Inline";
+          icon = {
+            icon = "󰈈";
+            color = "blue";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>vhP";
+          __unkeyed-2.__raw = ''function() require("gitsigns").preview_hunk() end'';
+          desc = "Preview Float";
+          icon = {
+            icon = "󰈈";
+            color = "cyan";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>vhr";
+          __unkeyed-2.__raw = ''function() require("gitsigns").reset_hunk() end'';
+          desc = "Reset Hunk";
+          icon = {
+            icon = "󰕌";
+            color = "red";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>vhr";
+          __unkeyed-2.__raw = ''function() require("gitsigns").reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end'';
+          mode = ["v"];
+          desc = "Reset Hunk";
+          icon = {
+            icon = "󰕌";
+            color = "red";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>vhR";
+          __unkeyed-2.__raw = ''function() require("gitsigns").reset_buffer() end'';
+          desc = "Reset Buffer";
+          icon = {
+            icon = "󰕌";
+            color = "red";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>vhb";
+          __unkeyed-2.__raw = ''function() require("gitsigns").blame_line({ full = true }) end'';
+          desc = "Blame Line";
+          icon = {
+            icon = "󰊢";
+            color = "purple";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>vhB";
+          __unkeyed-2.__raw = ''function() require("gitsigns").blame() end'';
+          desc = "Blame Buffer";
+          icon = {
+            icon = "󰊢";
+            color = "purple";
+          };
+        }
+        {
+          __unkeyed-1 = "<leader>vht";
+          __unkeyed-2.__raw = ''function() require("gitsigns").toggle_current_line_blame() end'';
+          desc = "Toggle Line Blame";
+          icon = {
+            icon = "󰔡";
+            color = "cyan";
+          };
+        }
+        {
+          __unkeyed-1 = "]h";
+          __unkeyed-2.__raw = ''
+            function()
+              if vim.wo.diff then
+                vim.cmd.normal({ "]c", bang = true })
+              else
+                require("gitsigns").nav_hunk("next")
+              end
+            end
+          '';
+          desc = "Next Hunk";
+        }
+        {
+          __unkeyed-1 = "[h";
+          __unkeyed-2.__raw = ''
+            function()
+              if vim.wo.diff then
+                vim.cmd.normal({ "[c", bang = true })
+              else
+                require("gitsigns").nav_hunk("prev")
+              end
+            end
+          '';
+          desc = "Prev Hunk";
+        }
+        {
+          __unkeyed-1 = "]H";
+          __unkeyed-2.__raw = ''function() require("gitsigns").nav_hunk("last") end'';
+          desc = "Last Hunk";
+        }
+        {
+          __unkeyed-1 = "[H";
+          __unkeyed-2.__raw = ''function() require("gitsigns").nav_hunk("first") end'';
+          desc = "First Hunk";
+        }
+        {
+          __unkeyed-1 = "ih";
+          __unkeyed-2 = ":<C-U>Gitsigns select_hunk<CR>";
+          mode = ["o" "x"];
+          desc = "Select Hunk";
         }
       ];
     };
