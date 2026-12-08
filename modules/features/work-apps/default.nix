@@ -1,5 +1,9 @@
 _: {
-  flake.darwinModules."work-apps" = {config, pkgs, ...}: let
+  flake.darwinModules."work-apps" = {
+    config,
+    pkgs,
+    ...
+  }: let
     slackNoAutoUpdateProfile = pkgs.writeTextFile {
       name = "slack-no-auto-update-profile";
       destination = "/share/slack-no-auto-update.mobileconfig";
@@ -117,6 +121,7 @@ _: {
       notion-app
       slack
       rainfrog
+      presenterm
     ];
   };
 }

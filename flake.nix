@@ -62,6 +62,10 @@
       url = "file+https://addons.mozilla.org/firefox/downloads/latest/1password-x-password-manager/latest.xpi";
       flake = false;
     };
+    presenterm-nvim = {
+      url = "github:Piotr1215/presenterm.nvim";
+      flake = false;
+    };
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";

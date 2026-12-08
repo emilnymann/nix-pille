@@ -483,6 +483,22 @@
         "url": "https://addons.mozilla.org/firefox/downloads/latest/1password-x-password-manager/latest.xpi"
       }
     },
+    "presenterm-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794612812,
+        "narHash": "sha256-NUhmQDTUsxX1VWiDkoM7TS5OruJZLamEKOcAbcb8Mw8=",
+        "owner": "Piotr1215",
+        "repo": "presenterm.nvim",
+        "rev": "663c89ecdfd92fd85f804398edf28209d91c5c27",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Piotr1215",
+        "repo": "presenterm.nvim",
+        "type": "github"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -529,6 +545,7 @@
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "onepassword-firefox-addon": "onepassword-firefox-addon",
+        "presenterm-nvim": "presenterm-nvim",
         "rex": "rex",
         "rex-app": "rex-app",
         "sops-nix": "sops-nix",
