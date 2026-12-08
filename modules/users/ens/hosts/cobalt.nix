@@ -29,8 +29,16 @@
       programs.jujutsu.settings.user.email = lib.mkForce "ens@uniify.io";
       programs.man.generateCaches = false;
 
-      features.coding-agent.mcpServers.linear = {
-        url = "https://mcp.linear.app/mcp";
+      features.coding-agent.mcpServers = {
+        linear = {
+          url = "https://mcp.linear.app/mcp";
+        };
+        figma = {
+          url = "https://mcp.figma.com/mcp";
+          oauth = {
+            clientName = "Claude Code";
+          };
+        };
       };
     };
   };
