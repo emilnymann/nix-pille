@@ -29,7 +29,10 @@ _: {
       };
 
       clipboard.register = "unnamedplus";
-      globals.mapleader = " ";
+      globals = {
+        mapleader = " ";
+        maplocalleader = ",";
+      };
 
       lsp.servers.copilot.enable = true;
 

@@ -1,8 +1,6 @@
 _: {
   flake.homeModules.neovim-ide = _: {
     programs.nixvim = {
-      globals.maplocalleader = ",";
-
       plugins = {
         neorg = {
           enable = true;
@@ -38,26 +36,6 @@ _: {
             desc = "Switch to notes workspace";
             silent = false;
           }
-          {
-            __unkeyed-1 = "<localleader>";
-            group = "Org buffer";
-          }
-          {
-            __unkeyed-1 = "<localleader>n";
-            group = "Notes";
-          }
-          {
-            __unkeyed-1 = "<localleader>t";
-            group = "Tasks";
-          }
-          {
-            __unkeyed-1 = "<localleader>l";
-            group = "Lists";
-          }
-          {
-            __unkeyed-1 = "<localleader>i";
-            group = "Insert";
-          }
         ];
       };
 
@@ -75,6 +53,11 @@ _: {
                 buffer = args.buf,
                 mode = "n",
                 silent = true,
+                { "<localleader>", group = "Org buffer" },
+                { "<localleader>n", group = "Notes" },
+                { "<localleader>t", group = "Tasks" },
+                { "<localleader>l", group = "Lists" },
+                { "<localleader>i", group = "Insert" },
                 { "<localleader>nn", "<Plug>(neorg.dirman.new-note)", desc = "New note" },
                 { "<localleader>tu", "<Plug>(neorg.qol.todo-items.todo.task-undone)", desc = "Task undone" },
                 { "<localleader>tp", "<Plug>(neorg.qol.todo-items.todo.task-pending)", desc = "Task pending" },
