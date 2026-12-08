@@ -23,6 +23,7 @@
         theming
         quadcast-rgb
         gaming
+        longshot-launcher
         gamedev
         gamedev-lowpoly-modeling
       ];

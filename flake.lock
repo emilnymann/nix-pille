@@ -1,5 +1,17 @@
 {
   "nodes": {
+    "amd-fidelityfx-upscaler-vk-dll": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-3iZE5M+encfH6TAIXTJicQpqe2xOAsTySLvXnlTZU8k=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/v2.4.0/Kits/FidelityFX/signedbin/amd_fidelityfx_upscaler_vk.dll"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/v2.4.0/Kits/FidelityFX/signedbin/amd_fidelityfx_upscaler_vk.dll"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -249,6 +261,22 @@
         "type": "github"
       }
     },
+    "fsr4up-vk": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794860338,
+        "narHash": "sha256-nBBOgRKjSzyIpW2F6Sn9/X+orTfZCtyJYNczKsGwFqU=",
+        "owner": "auz466",
+        "repo": "fsr4up-vk",
+        "rev": "bef010431d775de1d07e1145d387798ecf84c47b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "auz466",
+        "repo": "fsr4up-vk",
+        "type": "github"
+      }
+    },
     "glide": {
       "inputs": {
         "home-manager": [
@@ -344,6 +372,18 @@
         "owner": "vic",
         "repo": "import-tree",
         "type": "github"
+      }
+    },
+    "longshot-launcher": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-d+s4H6AKYF9UmmdLGcLfSyV3MuHLRm8pmWa7shfXIog=",
+        "type": "file",
+        "url": "https://longshot.magicbean.dev/download/launcher/stable/linux"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://longshot.magicbean.dev/download/launcher/stable/linux"
       }
     },
     "nix-darwin": {
@@ -530,6 +570,7 @@
     },
     "root": {
       "inputs": {
+        "amd-fidelityfx-upscaler-vk-dll": "amd-fidelityfx-upscaler-vk-dll",
         "bitwarden-firefox-addon": "bitwarden-firefox-addon",
         "breezex-dark": "breezex-dark",
         "difftastic-nvim": "difftastic-nvim",
@@ -537,10 +578,12 @@
         "dooing": "dooing",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
+        "fsr4up-vk": "fsr4up-vk",
         "glide": "glide",
         "home-manager": "home-manager",
         "hyprmac": "hyprmac",
         "import-tree": "import-tree",
+        "longshot-launcher": "longshot-launcher",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",

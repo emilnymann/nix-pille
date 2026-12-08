@@ -14,6 +14,10 @@
     );
 
   inputs = {
+    amd-fidelityfx-upscaler-vk-dll = {
+      url = "file+https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/v2.4.0/Kits/FidelityFX/signedbin/amd_fidelityfx_upscaler_vk.dll";
+      flake = false;
+    };
     bitwarden-firefox-addon = {
       url = "file+https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
       flake = false;
@@ -36,6 +40,10 @@
     };
     flake-file.url = "github:denful/flake-file";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    fsr4up-vk = {
+      url = "github:auz466/fsr4up-vk";
+      flake = false;
+    };
     glide = {
       url = "github:glide-browser/glide.nix";
       inputs = {
@@ -52,6 +60,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
+    longshot-launcher = {
+      url = "file+https://longshot.magicbean.dev/download/launcher/stable/linux";
+      flake = false;
+    };
     nix-darwin = {
       url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
