@@ -11,6 +11,34 @@ _: {
     nixpkgs = {
       hostPlatform = "aarch64-darwin";
       config.allowUnfree = true;
+      overlays = [
+        (final: prev: let
+          browsers = final.playwright-driver.browsers;
+          chromeHeadlessShell = final.writeShellScriptBin "mermaid-chrome-headless-shell" ''
+            browser="$(${final.findutils}/bin/find -L ${browsers} \
+              -type f -name chrome-headless-shell -perm -111 -print -quit)"
+
+            if [ -z "$browser" ]; then
+              echo "chrome-headless-shell not found" >&2
+              exit 1
+            fi
+
+            exec "$browser" "$@"
+          '';
+        in {
+          # nixpkgs only wraps mermaid-cli with chromium on Linux.
+          mermaid-cli = final.symlinkJoin {
+            name = "${prev.mermaid-cli.name}-wrapped";
+            paths = [prev.mermaid-cli];
+            nativeBuildInputs = [final.makeWrapper];
+            postBuild = ''
+              wrapProgram $out/bin/mmdc \
+                --set-default PUPPETEER_EXECUTABLE_PATH "${chromeHeadlessShell}/bin/mermaid-chrome-headless-shell"
+            '';
+            meta = prev.mermaid-cli.meta;
+          };
+        })
+      ];
     };
 
     system.defaults = {

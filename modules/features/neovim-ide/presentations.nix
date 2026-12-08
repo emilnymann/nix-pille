@@ -1,7 +1,10 @@
 _: {
   flake.homeModules.neovim-ide = {pkgs, ...}: {
     programs.nixvim = {
-      extraPackages = [pkgs.presenterm];
+      extraPackages = with pkgs; [
+        presenterm
+        mermaid-cli
+      ];
 
       plugins = {
         snacks = {

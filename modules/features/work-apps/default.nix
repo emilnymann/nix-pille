@@ -122,6 +122,7 @@ _: {
       slack
       rainfrog
       presenterm
+      mermaid-cli
     ];
   };
 }
