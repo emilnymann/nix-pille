@@ -20,14 +20,6 @@ _: {
         subagents = {
           defaultProvider = "github-copilot";
           defaultModel = "gemini-4-hydrogen";
-          agentOverrides = {
-            worker.machine = "local";
-            scout.machine = "local";
-            reviewer.machine = "local";
-            researcher.machine = "local";
-            evidence-auditor.machine = "local";
-            delegate.machine = "local";
-          };
         };
 
         packages = [
