@@ -15,10 +15,10 @@ Use any user-specified revset, branch, commit range, or area; otherwise default 
 
 Organize by **design and implementation decisions**, not file-by-file or commit-by-commit:
 - **Title (frontmatter)**: `title`, concise `sub_title` stating the outcome, optional `author`.
-- **Context & Problem**: What drove the change, key constraints, and goals.
+- **What is this? (Intro)**: Start with a brief introductory slide orienting the audience—what this change is, why it exists, and the essential context/constraints before diving into details.
 - **Architecture / Flow**: How responsibilities or data flow changed.
 - **Key Decisions (3–6 slides)**: One decision per slide—what was chosen, why, alternatives rejected / trade-offs—paired with a real-code anchor.
-- **Verification & Risks**: Checks run, blast radius summary, known limitations, or discussion prompts for Q&A.
+- **Risks & Open Questions**: Blast radius summary, known limitations, or discussion prompts for Q&A. Do not include slides about test coverage unless explicitly requested or the change itself is about testing.
 
 ## 3. Writing & Presenterm Guidelines
 
