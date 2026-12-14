@@ -25,7 +25,6 @@
         gaming
         longshot-launcher
         gamedev
-        gamedev-lowpoly-modeling
       ];
 
       features.theming.colorscheme = "gruvbox-material-dark-medium";
