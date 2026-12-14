@@ -15,6 +15,9 @@ You are authorized and expected to act as an orchestrator using `subagent` (`git
   - Overlap review/validation with downstream work: as soon as a revision lands, launch `reviewer` / validation on it **in parallel** with unblocked downstream `worker`s (e.g. writing docs, tests, or the next slice in a separate `jj` workspace) rather than waiting for review to finish first.
   - Launch loosely coupled work (like docs, tests, or consumers with a settled contract) speculatively in parallel—do not artificially block them on implementation or review. If review or checks uncover a mistake while a speculative subagent is running, update it with `subagent({ action: "steer", id, message })`, or `stop` it, abandon its workspace, and redo.
 - Reuse scout results and artifacts rather than re-scouting the same files; pass collected context paths/findings directly to `worker` and `reviewer` briefs.
+- After all implementation items are integrated, plan and run a final simplification pass over the full diff to eliminate over-engineering:
+  - Inspect the combined changes (e.g. via `oracle` or `reviewer`) for unnecessary abstractions, premature generality, redundant indirection, dead/speculative code, or overly complex control flow, and plan concrete simplifications.
+  - Execute the planned simplifications (delegating to `worker` in a `jj` workspace when non-trivial), preserve behavior, re-verify, and land them as a `refactor:` revision—or explicitly skip if the diff is already minimal.
 - Complete all todo items end-to-end without waiting for user review between items; the user will review all revisions after everything is finished.
 - Override the default one-`in_progress` todo rule when delegating in parallel: mark every active delegated item `in_progress` at launch and `completed` as soon as its revision is integrated and verified.
 
