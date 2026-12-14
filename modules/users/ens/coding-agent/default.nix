@@ -1,4 +1,9 @@
-_: {
+{inputs, ...}: {
+  flake-file.inputs.janestreet-agent-skills = {
+    url = "github:janestreet/agent_skills";
+    flake = false;
+  };
+
   flake.homeModules.ens = {pkgs, ...}: {
     programs.pi-coding-agent = {
       settings = {
@@ -87,6 +92,7 @@ _: {
       ".pi/agent/skills/code-presentation/SKILL.md".source = ./skills/code-presentation/SKILL.md;
       ".pi/agent/skills/orchestrator/SKILL.md".source = ./skills/orchestrator/SKILL.md;
       ".pi/agent/skills/pr-overview/SKILL.md".source = ./skills/pr-overview/SKILL.md;
+      ".pi/agent/skills/socratic-tutor/SKILL.md".source = "${inputs.janestreet-agent-skills}/socratic-tutor/SKILL.md";
     };
   };
 }

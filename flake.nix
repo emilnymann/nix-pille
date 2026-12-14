@@ -60,6 +60,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
+    janestreet-agent-skills = {
+      url = "github:janestreet/agent_skills";
+      flake = false;
+    };
     longshot-launcher = {
       url = "file+https://longshot.magicbean.dev/download/launcher/stable/linux";
       flake = false;
