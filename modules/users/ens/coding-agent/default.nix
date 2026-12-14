@@ -25,6 +25,7 @@
         subagents = {
           defaultProvider = "github-copilot";
           defaultModel = "gemini-4-hydrogen";
+          agentOverrides.oracle.model = "github-copilot/gemini-4-neon";
         };
 
         packages = [
