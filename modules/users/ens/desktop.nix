@@ -36,6 +36,7 @@ _: {
           "Audio"
           "Microphone"
           "Network"
+          "Vpn"
           "Bluetooth"
           "PeripheralBattery"
         ];

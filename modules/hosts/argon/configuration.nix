@@ -8,6 +8,7 @@
       modules = [
         self.nixosModules.argon
         self.nixosModules.myHomeManager
+        inputs.sops-nix.nixosModules.sops
       ];
     };
 
@@ -29,6 +30,12 @@
 
       features.theming.colorscheme = "gruvbox-material-dark-medium";
       features.gaming.dlsslop-amd.enable = true;
+
+      sops = {
+        defaultSopsFile = ./secrets.yaml;
+        age.keyFile = "/var/lib/sops-nix/argon.key";
+        useSystemdActivation = true;
+      };
 
       environment.systemPackages = with pkgs; [
         sops
