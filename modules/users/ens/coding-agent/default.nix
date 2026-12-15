@@ -13,9 +13,9 @@
 
         defaultProvider = "github-copilot";
         defaultModel = "gemini-4-neon";
-        defaultThinkingLevel = "xhigh";
+        defaultThinkingLevel = "high";
         modelThinkingLevels = {
-          "github-copilot/gemini-4-neon" = "xhigh";
+          "github-copilot/gemini-4-neon" = "high";
         };
         enabledModels = [
           "gemini-4-neon"
