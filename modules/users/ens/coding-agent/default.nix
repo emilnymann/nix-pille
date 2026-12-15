@@ -25,7 +25,18 @@
         subagents = {
           defaultProvider = "github-copilot";
           defaultModel = "gemini-4-hydrogen";
-          agentOverrides.oracle.model = "github-copilot/gemini-4-neon";
+          agentOverrides = {
+            oracle = {
+              model = "github-copilot/gemini-4-neon";
+              skills = ["ponytail" "ponytail-review"];
+            };
+            worker = {
+              skills = ["ponytail"];
+            };
+            reviewer = {
+              skills = ["ponytail-review"];
+            };
+          };
         };
 
         packages = [
@@ -35,6 +46,7 @@
           "npm:pi-background-tasks"
           "npm:pi-powerline-footer"
           "npm:pi-blackhole"
+          "npm:@dietrichgebert/ponytail"
           "npm:@juicesharp/rpiv-ask-user-question"
           "npm:@juicesharp/rpiv-todo"
         ];
