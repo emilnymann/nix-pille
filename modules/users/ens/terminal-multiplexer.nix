@@ -38,6 +38,7 @@ _: {
       rex.bind("pane/shift+s", "pane.split", { direction = "down" })
       rex.bind("pane/d", "pane.close")
       rex.bind("pane/z", "pane.zoom")
+      rex.bind("pane/c", "center_pane")
       rex.bind("pane/=", "pane.balance")
       rex.bind("pane/h", "pane.move.left")
       rex.bind("pane/j", "pane.move.down")
@@ -80,6 +81,67 @@ _: {
         end
         return nil
       end
+
+      rex.action{
+        name = "center_pane",
+        title = "Center Single Pane (Max Width)",
+        args = { max_cols = "integer?" },
+        run = function(ctx, args)
+          local view, verr = rex.session.view{}
+          if verr ~= nil then
+            error(verr, 0)
+          end
+
+          local target_win, target_layer
+          for _, win in ipairs(view.windows or {}) do
+            for _, layer in ipairs(win.layers or {}) do
+              for _, block in ipairs(layer.blocks or {}) do
+                if block.block_id == ctx.block_id then
+                  target_win = win
+                  target_layer = layer
+                  break
+                end
+              end
+              if target_layer ~= nil then break end
+            end
+            if target_win ~= nil then break end
+          end
+          if target_win == nil or target_layer == nil then
+            return
+          end
+
+          if target_layer.kind == "floating" then
+            if ctx.client_id ~= nil then
+              rex.client.queue("pane.float")
+            end
+            return
+          end
+
+          local total_blocks = 0
+          for _, layer in ipairs(target_win.layers or {}) do
+            total_blocks = total_blocks + #(layer.blocks or {})
+          end
+          if total_blocks ~= 1 then
+            return
+          end
+
+          local max_cols = (args ~= nil and args.max_cols) or 140
+          local sz = rex.block.call("com.superlogical.terminal", "size", {})
+          if sz == nil or sz.columns == nil or sz.columns <= max_cols then
+            return
+          end
+
+          local width = math.max(0.2, math.min(1.0, max_cols / sz.columns))
+          local x = (1.0 - width) / 2.0
+          local _, ferr = rex.session.float_block{
+            block_id = ctx.block_id,
+            bounds = { x, 0.0, width, 1.0 },
+          }
+          if ferr ~= nil then
+            error(ferr, 0)
+          end
+        end,
+      }
 
       rex.action{
         name = "open_jjui",
