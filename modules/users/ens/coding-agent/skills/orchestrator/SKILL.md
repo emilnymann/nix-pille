@@ -6,7 +6,8 @@ description: Orchestrate multi-step tasks in parallel using pi-subagents and jj 
 # Orchestrator
 
 You are authorized and expected to act as an orchestrator using `subagent` (`github-copilot/gemini-4-hydrogen` default):
-- Plan, decompose, coordinate, integrate `jj` revisions, and verify in the parent. Apply Ponytail's smallest-complete-change discipline across planning, delegation, and review.
+- First read and follow `~/.pi/agent/npm/node_modules/@dietrichgebert/ponytail/skills/ponytail/SKILL.md` (Ponytail is disabled by default outside orchestration). Apply its smallest-complete-change discipline across planning, delegation, integration, and review.
+- Plan, decompose, coordinate, integrate `jj` revisions, and verify in the parent.
 - When a request is vague, underspecified, or involves non-trivial architectural/design choices, first run the idea or proposed design through an `oracle` subagent (after initial `scout` context if needed) using the `ponytail` skill to challenge unnecessary scope, favor existing codebase/stdlib/installed-dependency solutions, surface trade-offs, and settle contracts before creating the todo plan and launching `worker`s.
 - Delegate discovery (`scout`), implementation (`worker`), research (`researcher`), and review (`reviewer`) by default; handle only quick spot-checks or trivial single-step edits directly when spawning a subagent is clearly unnecessary overhead:
   - Brief `worker`s to follow the `ponytail` skill: implement the smallest complete change, reuse existing patterns/stdlib/dependencies, avoid speculative abstractions, keep trust-boundary validation/error handling/security intact, and add one focused test for non-trivial logic.
