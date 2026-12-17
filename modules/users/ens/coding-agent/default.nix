@@ -4,9 +4,7 @@
     flake = false;
   };
 
-  flake.homeModules.ens = {pkgs, ...}: let
-    jsonFormat = pkgs.formats.json {};
-  in {
+  flake.homeModules.ens = {pkgs, ...}: {
     programs.pi-coding-agent = {
       settings = {
         quietStartup = true;
@@ -27,18 +25,7 @@
         subagents = {
           defaultProvider = "github-copilot";
           defaultModel = "gemini-4-hydrogen";
-          agentOverrides = {
-            oracle = {
-              model = "github-copilot/gemini-4-neon";
-              skills = ["ponytail" "ponytail-review"];
-            };
-            worker = {
-              skills = ["ponytail"];
-            };
-            reviewer = {
-              skills = ["ponytail-review"];
-            };
-          };
+          agentOverrides.oracle.model = "github-copilot/gemini-4-neon";
         };
 
         packages = [
@@ -48,10 +35,6 @@
           "npm:pi-background-tasks"
           "npm:pi-powerline-footer"
           "npm:pi-blackhole"
-          {
-            source = "npm:@dietrichgebert/ponytail";
-            skills = ["-skills/ponytail/SKILL.md"];
-          }
           "npm:@juicesharp/rpiv-ask-user-question"
           "npm:@juicesharp/rpiv-todo"
         ];
@@ -81,12 +64,9 @@
       };
     };
 
-    xdg.configFile."ponytail/config.json".source = jsonFormat.generate "ponytail-config.json" {
-      defaultMode = "off";
-      quietStartup = true;
-    };
-
-    home.file = {
+    home.file = let
+      jsonFormat = pkgs.formats.json {};
+    in {
       ".pi/agent/extensions/powerline-footer/theme.json".source = jsonFormat.generate "pi-powerline-footer-theme.json" {
         colors = {
           model = "muted";
