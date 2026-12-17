@@ -7,6 +7,7 @@
     home-manager.users.ens = {pkgs, ...}: {
       imports = with self.homeModules; [
         aws-cli
+        linear
         onepassword
       ];
 
@@ -30,9 +31,6 @@
       programs.man.generateCaches = false;
 
       features.coding-agent.mcpServers = {
-        linear = {
-          url = "https://mcp.linear.app/mcp";
-        };
         figma = {
           url = "https://mcp.figma.com/mcp";
           oauth = {

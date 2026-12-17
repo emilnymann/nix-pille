@@ -64,6 +64,10 @@
       url = "github:janestreet/agent_skills";
       flake = false;
     };
+    linear-cli = {
+      url = "github:schpet/linear-cli/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     longshot-launcher = {
       url = "file+https://longshot.magicbean.dev/download/launcher/stable/linux";
       flake = false;

@@ -390,6 +390,27 @@
         "type": "github"
       }
     },
+    "linear-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797298135,
+        "narHash": "sha256-At4kUd83MlgIdnR6Q+c3mZxRI4BSLCW07vmYl1tkynI=",
+        "owner": "schpet",
+        "repo": "linear-cli",
+        "rev": "753b96ed57e1d3b2c7781441752382a54f3a7052",
+        "type": "github"
+      },
+      "original": {
+        "owner": "schpet",
+        "ref": "stable",
+        "repo": "linear-cli",
+        "type": "github"
+      }
+    },
     "longshot-launcher": {
       "flake": false,
       "locked": {
@@ -600,6 +621,7 @@
         "hyprmac": "hyprmac",
         "import-tree": "import-tree",
         "janestreet-agent-skills": "janestreet-agent-skills",
+        "linear-cli": "linear-cli",
         "longshot-launcher": "longshot-launcher",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",

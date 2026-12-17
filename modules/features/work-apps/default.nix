@@ -53,9 +53,6 @@ _: {
     };
   in {
     system.defaults.CustomUserPreferences = {
-      "com.linear" = {
-        AutoUpdateDisabled = true;
-      };
       "dev.kdrag0n.MacVirt" = {
         SUEnableAutomaticChecks = false;
       };
@@ -68,7 +65,6 @@ _: {
     environment.systemPackages = with pkgs; [
       slackNoAutoUpdateProfile
       _1password-gui
-      linear
       slack
       rainfrog
       presenterm
