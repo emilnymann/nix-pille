@@ -9,7 +9,7 @@ You are authorized to act as an orchestrator via `subagent` (`github-copilot/gem
 
 ## Workflow
 
-- **Design first when non-trivial:** For vague or architectural requests, consult `oracle` (after `scout` if needed) to settle trade-offs and contracts before planning `worker`s.
+- **Design first when non-trivial:** For vague or architectural requests, settle trade-offs and contracts (after `scout` if needed) before planning `worker`s. Do the design in the parent when working on a single goal/issue; delegate to `oracle` when designing multiple independent goals/issues in parallel.
 - **Parallelize via `todo`:** Split work into disjoint slices and add `blockedBy` only for real dependencies. Run all unblocked items concurrently—mark every active delegated item `in_progress` (overriding the single-`in_progress` rule) and `completed` once integrated and verified. Pass scout findings directly into downstream briefs instead of re-scouting.
 - **Pipeline reviews and downstream work:** Launch parallel `worker`s as individual async `subagent` calls (not `workflow: "parallel"` or a single `runs.all` batch)—or use `runs.lanes`. Start reviewing each worker as soon as it finishes while sibling workers keep running. Launch unblocked downstream or loosely coupled work (tests, docs, settled-contract consumers) in parallel without waiting for review; `steer` or `stop` and redo if review finds a flaw.
 - **Final simplification pass:** After integrating all items, review the combined diff (`oracle` or `reviewer`) for over-engineering (unnecessary abstractions, indirection, dead/speculative code), re-verify any simplifications, and land them as a `refactor:` revision—or skip if already minimal.
