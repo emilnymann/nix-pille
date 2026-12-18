@@ -14,6 +14,21 @@ _: {
         package = pkgs.yazi.override {
           _7zz = pkgs._7zz-rar;
         };
+
+        settings.open.prepend_rules = [
+          {
+            mime = "text/html";
+            use = ["edit" "open" "reveal"];
+          }
+          {
+            mime = "application/xhtml+xml";
+            use = ["edit" "open" "reveal"];
+          }
+          {
+            url = "*.{html,htm,xhtml}";
+            use = ["edit" "open" "reveal"];
+          }
+        ];
       };
     };
 
