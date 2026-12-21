@@ -111,6 +111,7 @@
           "session-sharing"
           "lane-management"
         ];
+        missions.enabled = false;
         scheduledRuns.enabled = false;
         sessionSwitch = {
           promptTimeoutMs = 30000;
