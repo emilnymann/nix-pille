@@ -111,6 +111,7 @@
           "session-sharing"
           "lane-management"
         ];
+        scheduledRuns.enabled = false;
         sessionSwitch = {
           promptTimeoutMs = 30000;
           timeoutAnswer = "take";
