@@ -25,7 +25,24 @@
         subagents = {
           defaultProvider = "github-copilot";
           defaultModel = "gemini-4-hydrogen";
-          agentOverrides.oracle.model = "github-copilot/gemini-4-neon";
+          modelScope = {
+            enforce = true;
+            strict = true;
+            allow = ["scoped"];
+          };
+          agentOverrides = {
+            oracle.model = "inherit";
+            scout.output = false;
+            researcher.output = false;
+            claude-code.disabled = true;
+            claude-code-writer.disabled = true;
+            codex-exec.disabled = true;
+            codex-exec-writer.disabled = true;
+            cursor-agent.disabled = true;
+            cursor-agent-writer.disabled = true;
+            delegate.disabled = true;
+            evidence-auditor.disabled = true;
+          };
         };
 
         packages = [
@@ -88,6 +105,16 @@
           border = "borderMuted";
         };
         icons.warning = "";
+      };
+      ".pi/agent/extensions/subagent/config.json".source = jsonFormat.generate "pi-subagents-config.json" {
+        disabledFeatures = [
+          "session-sharing"
+          "lane-management"
+        ];
+        sessionSwitch = {
+          promptTimeoutMs = 30000;
+          timeoutAnswer = "take";
+        };
       };
       ".pi/agent/AGENTS.md".source = ./agent-instructions.md;
       ".pi/agent/skills/code-presentation/SKILL.md".source = ./skills/code-presentation/SKILL.md;

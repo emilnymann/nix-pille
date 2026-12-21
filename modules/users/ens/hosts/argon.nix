@@ -38,7 +38,6 @@
           subagents = {
             defaultProvider = lib.mkForce "openrouter";
             defaultModel = lib.mkForce "google/gemini-4-hydrogen";
-            agentOverrides.oracle.model = lib.mkForce "openrouter/google/gemini-4-neon";
           };
         };
       };
