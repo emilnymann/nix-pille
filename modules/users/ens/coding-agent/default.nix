@@ -117,6 +117,8 @@
         };
       };
       ".pi/agent/AGENTS.md".source = ./agent-instructions.md;
+      ".pi/agent/agents/worker.md".source = ./agents/worker.md;
+      ".pi/agent/agents/reviewer.md".source = ./agents/reviewer.md;
       ".pi/agent/skills/code-presentation/SKILL.md".source = ./skills/code-presentation/SKILL.md;
       ".pi/agent/skills/code-teacher/SKILL.md".source = ./skills/code-teacher/SKILL.md;
       ".pi/agent/skills/orchestrator/SKILL.md".source = ./skills/orchestrator/SKILL.md;
