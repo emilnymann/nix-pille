@@ -1,4 +1,9 @@
-_: {
+{inputs, ...}: {
+  flake-file.inputs.entty = {
+    url = "git+ssh://git@github.com/emilnymann/entty";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   flake.homeModules.coding-agent = {
     pkgs,
     config,
@@ -7,6 +12,8 @@ _: {
   }: let
     jsonFormat = pkgs.formats.json {};
   in {
+    imports = [inputs.entty.homeManagerModules.default];
+
     options.features.coding-agent.mcpServers = lib.mkOption {
       type = lib.types.attrsOf jsonFormat.type;
       default = {};
@@ -14,6 +21,8 @@ _: {
     };
 
     config = {
+      programs.entty.enable = true;
+
       programs.pi-coding-agent = {
         enable = true;
         extraPackages = with pkgs; [

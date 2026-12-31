@@ -30,13 +30,13 @@
       url = "github:clabby/difftastic.nvim";
       flake = false;
     };
-    dlsslop-amd = {
-      url = "github:imaami/dlsslop-amd/29ea4ace16985fdfb758b6c3cf9bad61f749d8cf";
-      flake = false;
-    };
     dooing = {
       url = "github:atiladefreitas/dooing";
       flake = false;
+    };
+    entty = {
+      url = "git+ssh://git@github.com/emilnymann/entty";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-file.url = "github:denful/flake-file";
     flake-parts.url = "github:hercules-ci/flake-parts";

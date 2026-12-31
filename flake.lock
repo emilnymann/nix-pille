@@ -125,23 +125,6 @@
         "type": "github"
       }
     },
-    "dlsslop-amd": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1790345279,
-        "narHash": "sha256-k+DCTPErDvJ9R9lJzdzlQcgBAe3B8q4b3vhPKtMlUu8=",
-        "owner": "imaami",
-        "repo": "dlsslop-amd",
-        "rev": "29ea4ace16985fdfb758b6c3cf9bad61f749d8cf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "imaami",
-        "repo": "dlsslop-amd",
-        "rev": "29ea4ace16985fdfb758b6c3cf9bad61f749d8cf",
-        "type": "github"
-      }
-    },
     "dooing": {
       "flake": false,
       "locked": {
@@ -156,6 +139,26 @@
         "owner": "atiladefreitas",
         "repo": "dooing",
         "type": "github"
+      }
+    },
+    "entty": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798744242,
+        "narHash": "sha256-bLDV5QlNbsj1oWonw81FHMZcDxmq7B/t/6Zp8jdyZS0=",
+        "ref": "refs/heads/main",
+        "rev": "7f2774c6bff6d59126c364dc17fc612b504648aa",
+        "revCount": 282,
+        "type": "git",
+        "url": "ssh://git@github.com/emilnymann/entty"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/emilnymann/entty"
       }
     },
     "firefox-gnome-theme": {
@@ -615,8 +618,8 @@
         "bitwarden-firefox-addon": "bitwarden-firefox-addon",
         "breezex-dark": "breezex-dark",
         "difftastic-nvim": "difftastic-nvim",
-        "dlsslop-amd": "dlsslop-amd",
         "dooing": "dooing",
+        "entty": "entty",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "fsr4up-vk": "fsr4up-vk",

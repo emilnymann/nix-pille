@@ -75,6 +75,31 @@
       };
     };
 
+    programs.entty.settings = {
+      default_model = "gemini-helium";
+      default_mode = "direct";
+      default_orchestrator_preset = "gemini";
+      orchestrator_vcs = "auto";
+      nerd_font = true;
+      difftastic = true;
+      diff_layout = "side-by-side";
+      overview_auto_summarize = false;
+      turn_metrics = false;
+
+      compaction = {
+        auto = true;
+        keep_recent_tokens = 20000;
+        llm_summary = true;
+        threshold_percent = 80;
+      };
+
+      permissions = {
+        default = "allow";
+        rules = [];
+        tools = {};
+      };
+    };
+
     features.coding-agent.mcpServers = {
       context7 = {
         url = "https://mcp.context7.com/mcp/oauth";
