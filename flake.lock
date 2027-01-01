@@ -148,11 +148,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798750169,
-        "narHash": "sha256-Ad0ET6ScNSvGuTanI4HPJwg5+vOMMxAYclfKXBa0pcc=",
+        "lastModified": 1798808143,
+        "narHash": "sha256-+3oHumDqn5HbBbNXIlWJoiDsRizePJbyrlxf4ayINtE=",
         "ref": "refs/heads/main",
-        "rev": "fdf97397a1945b175c97c538183afec6bdd5d19a",
-        "revCount": 284,
+        "rev": "924c3247f2d10469000731a1a8f72920c038bae7",
+        "revCount": 288,
         "type": "git",
         "url": "ssh://git@github.com/emilnymann/entty"
       },
