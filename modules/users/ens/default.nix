@@ -17,6 +17,7 @@
 
     homeModules.ens = _: {
       imports = with self.homeModules; [
+        audio-player
         bluetooth
         coding-agent
         desktop
